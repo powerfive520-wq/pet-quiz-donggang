@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>哪隻寶貝最像你？｜東森寵物東港中正店</title>
+  <meta name="description" content="回答五個小問題，找出你的本命毛孩，還能抽門市折價券！">
+  <meta property="og:title" content="哪隻寶貝最像你？">
+  <meta property="og:description" content="來測測看，你是哪一隻店裡的毛孩？">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./og-image.svg">
+  <meta name="theme-color" content="#fff6ea">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#fff6ea;--ink:#3b2416;--org:#e0641b;--dark:#9a3412;--mint:#0f766e;--line:#fbcca5}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background-color:var(--bg);background-image:radial-gradient(#ffd6ae 3px,transparent 3.5px),radial-gradient(#bfe9e1 3px,transparent 3.5px);background-size:30px 30px;background-position:0 0,15px 15px}
+    button{font:inherit;cursor:pointer}
+    main{max-width:520px;margin:auto;padding:20px 16px 40px}
+    .box{background:#fff;border:3px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 6px 0 #f6b98a}
+    .store{display:inline-block;padding:4px 14px;border-radius:99px;background:var(--mint);color:#fff;font-size:14px;font-weight:700}
+    h1{margin:8px 0;font-size:40px;line-height:1.1;color:var(--dark)}
+    h2{font-size:26px;line-height:1.3}
+    .sub{color:#6b5345}
+    .pets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+    .pet{aspect-ratio:1;border-radius:18px;background:linear-gradient(145deg,#ffe4c9,#dff3ef);display:grid;place-items:center;font-size:46px;border:4px solid #fff;box-shadow:0 2px 6px #78502833}
+    .pet:nth-child(odd){transform:rotate(-2deg)}.pet:nth-child(even){transform:rotate(2deg)}
+    .primary,.share{width:100%;min-height:56px;border:0;border-radius:99px;background:var(--org);color:#fff;font-size:20px;font-weight:900;box-shadow:0 5px 0 var(--dark)}
+    .primary:active,.share:active{transform:translateY(3px);box-shadow:0 2px 0 var(--dark)}
+    .bar{height:12px;border-radius:99px;background:#d3f1ec;overflow:hidden;margin:5px 0 16px}
+    .bar i{display:block;height:100%;background:var(--mint);transition:width .3s}
+    .qn{color:var(--mint);font-size:15px;font-weight:700}
+    .opts{display:grid;gap:12px}.opt{min-height:60px;text-align:left;border:2.5px solid var(--line);border-radius:20px;background:#fffaf4;color:var(--ink);padding:12px 16px;font-size:18px;font-weight:700}
+    .result-icon{height:220px;border-radius:22px;background:linear-gradient(145deg,#ffe3c3,#d8f0ea);display:grid;place-items:center;font-size:110px;border:6px solid #fff;box-shadow:0 4px 12px #78502833}
+    .tag{display:inline-block;margin:-17px 0 14px 14px;padding:6px 16px;border-radius:99px;background:var(--org);color:#fff;font-weight:900;position:relative}
+    .coupon{display:flex;border:2.5px dashed var(--org);border-radius:18px;overflow:hidden;background:#fff8f0}
+    .coupon .amt{width:110px;background:var(--org);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:900}
+    .coupon .txt{padding:12px 14px}.coupon b{display:block;color:var(--dark)}
+    .code{text-align:center;margin:16px 0;border:2.5px solid var(--mint);border-radius:18px;padding:12px}.code small{display:block;color:#6b5345}.code strong{font-size:26px;color:var(--mint);letter-spacing:2px}
+    .share-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+    .share-sub{min-height:48px;border:2px solid var(--line);border-radius:99px;background:#fff;color:var(--dark);font-weight:900}
+    .toast{text-align:center;min-height:22px;color:var(--mint);font-weight:700;margin-top:10px}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+<main>
+  <section id="start" class="box">
+    <span class="store">東森寵物 東港中正店</span>
+    <h1>哪隻寶貝最像你？</h1>
+    <p class="sub">回答 5 個小問題，找出店裡的本命毛孩，測完還能抽折價券！</p>
+    <div class="pets" aria-hidden="true">
+      <div class="pet">🐶</div><div class="pet">🐱</div><div class="pet">🐕</div>
+      <div class="pet">🐈</div><div class="pet">🦮</div><div class="pet">😺</div>
+    </div>
+    <button id="go" class="primary">開始測驗</button>
+  </section>
+
+  <section id="quiz" class="box" hidden>
+    <div class="qn" id="qn"></div>
+    <div class="bar"><i id="prog"></i></div>
+    <h2 id="qt"></h2>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section id="result" class="box" hidden>
+    <div class="result-icon" id="ricon"></div>
+    <span class="tag" id="rtag"></span>
+    <p class="sub" style="margin:8px 0 2px">你的本命寶貝是⋯</p>
+    <h2 id="rname" style="margin:0 0 12px;color:#9a3412"></h2>
+    <p id="rdesc" class="sub"></p>
+    <div class="coupon" id="coupon"></div>
+    <div class="code"><small>到店出示此畫面｜2026/12/31 前使用</small><strong id="rcode"></strong></div>
+    <button class="share" id="share">分享我的測驗結果</button>
+    <div class="share-row">
+      <button class="share-sub" id="threads">分享到 Threads</button>
+      <button class="share-sub" id="line">分享到 LINE</button>
+    </div>
+    <div class="toast" id="toast"></div>
+  </section>
+</main>
+
+<script>
+const qs=[
+  ['放假的時候，你最想做什麼？',[
+    ['出門跑跑跳跳',['dog','shiba']],['窩在家追劇',['cat','british']],['跟朋友聊天聚會',['poodle','pomeranian']],['找個高處看風景發呆',['mainecoon','ragdoll']]
+  ]],
+  ['朋友都說你是哪一種人？',[
+    ['全場開心果',['pomeranian','maltese']],['超級暖心',['ragdoll','bsh']],['冷靜可靠',['british','mainecoon']],['聰明又會裝',['poodle','shiba']]
+  ]],
+  ['你的拍照風格是？',[
+    ['一定要美美的',['ragdoll','pomeranian']],['自然就好',['shiba','bsh']],['專拍搞怪表情',['selkirk','maltese']],['很少拍照',['british','mainecoon']]
+  ]],
+  ['理想的週末早上？',[
+    ['睡到自然醒',['bsh','british']],['早起去運動',['dog','shiba']],['去吃早午餐',['poodle','maltese']],['陪家人慢慢過',['ragdoll','mainecoon']]
+  ]],
+  ['第一次見到陌生人，你會？',[
+    ['主動打招呼',['pomeranian','poodle']],['先默默觀察',['british','shiba']],['安靜待在旁邊',['selkirk','maltese']],['等對方來抱抱',['ragdoll','mainecoon']]
+  ]]
+];
+const pets={
+  pomeranian:['博美犬','一球會走路的棉花糖，活潑又愛撒嬌。','🐶'],
+  poodle:['貴賓犬','聰明學得快，天生自帶時髦感。','🐩'],
+  shiba:['柴犬','獨立又乾淨，歪頭殺專家。','🐕'],
+  malteses:['瑪爾濟斯','黏人又愛跟前跟後的小男孩。','🐶'],
+  maltese:['瑪爾濟斯','貼心的小男生，喜歡安靜待在你身邊。','🐶'],
+  mainecoon:['緬因貓','店裡的溫柔巨人，愛站高處看風景。','🐈‍⬛'],
+  ragdoll:['布偶貓','藍眼睛小公主，喜歡被抱、被摸。','🐱'],
+  british:['英國短毛貓','圓臉又安靜，獨立不吵人。','🐈'],
+  bsh:['英國短毛貓','肉桂色或藍金漸層都超吸睛。','🐈'],
+  selkirk:['賽爾凱克捲毛貓','捲毛配可愛大眼，穩定好相處。','😺'],
+  cat:['貓咪','安靜觀察世界，偶爾來撒個嬌。','🐱'],
+  dog:['小型犬','活潑好奇，對每一天都充滿熱情。','🐶']
+};
+let step=0,score={},picked='';
+const el=id=>document.getElementById(id);
+const show=id=>{for(const x of ['start','quiz','result'])el(x).hidden=x!==id;scrollTo(0,0)};
+function ask(){
+  const [title,opts]=qs[step];
+  el('qn').textContent=`第 ${step+1} 題／共 5 題`;
+  el('prog').style.width=`${(step+1)*20}%`;
+  el('qt').textContent=title;
+  el('opts').innerHTML=opts.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('');
+}
+el('opts').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b)return;
+  qs[step][1][+b.dataset.i][1].forEach(k=>score[k]=(score[k]||0)+1);
+  step++;
+  if(step<qs.length)ask();else finish();
+});
+function finish(){
+  const max=Math.max(...Object.values(score));
+  const top=Object.keys(score).filter(k=>score[k]===max);
+  picked=top[Math.floor(Math.random()*top.length)];
+  const pet=pets[picked]||pets.cat;
+  el('rname').textContent=pet[0];el('rdesc').textContent=pet[1];el('ricon').textContent=pet[2];el('rtag').textContent=pet[0];
+  const coupons=[
+    ['$100','美容加值折價券','美容加值項目現折 100 元'],
+    ['$100','滿額折','寵物用品滿 888 元折 100 元'],
+    ['$150','滿額折','寵物用品滿 1,288 元折 150 元'],
+    ['$200','滿額折','寵物用品滿 1,888 元折 200 元']
+  ];
+  const c=coupons[Math.floor(Math.random()*coupons.length)];
+  el('coupon').innerHTML=`<div class="amt">${c[0]}</div><div class="txt"><b>${c[1]}</b>${c[2]}</div>`;
+  el('rcode').textContent='DG-'+Math.random().toString(36).slice(2,8).toUpperCase();
+  el('toast').textContent='';
+  show('result');
+}
+function start(){step=0;score={};ask();show('quiz')}
+el('go').addEventListener('click',start);
+function shareText(){const p=pets[picked]||pets.cat;return `我的本命寶貝是「${p[0]}」：${p[1]} 來東森寵物東港中正店測測你是哪隻寶貝！`}
+async function shareNative(){
+  const text=shareText();
+  if(navigator.share){try{await navigator.share({title:'哪隻寶貝最像你？',text,url:location.href})}catch(e){}}else{await copyText(text)}
+}
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text+'\n'+location.href);el('toast').textContent='已複製，貼到任何地方分享！'}catch(e){el('toast').textContent='請截圖分享你的結果'}
+}
+el('share').addEventListener('click',shareNative);
+el('line').addEventListener('click',()=>window.open('https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(location.href)+'&text='+encodeURIComponent(shareText()),'_blank','noopener'));
+el('threads').addEventListener('click',()=>window.open('https://www.threads.net/intent/post?text='+encodeURIComponent(shareText()+' '+location.href),'_blank','noopener'));
+</script>
+</body>
+</html>
